@@ -45,50 +45,51 @@ export function SpaceMarineTitle({
       <div className="my-auto mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 lg:grid-cols-[1.35fr_0.85fr] items-stretch">
         {/* Main Title Card */}
         <div className="flex flex-col justify-between rounded-3xl border border-cyan-300/25 bg-slate-950/84 p-5 sm:p-7 shadow-[0_0_60px_rgba(34,211,238,0.16)] backdrop-blur-xl">
-          <div className="flex items-start justify-between gap-3">
-            <div>
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/35 bg-cyan-500/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.22em] text-cyan-200">
                 <Rocket className="h-3.5 w-3.5 text-amber-300" />
                 WASM Void Shooter
               </div>
-              <h1 className="mt-2.5 bg-gradient-to-r from-cyan-200 via-white to-emerald-200 bg-clip-text text-4xl sm:text-6xl font-black tracking-tight text-transparent">
-                SPACE MARINE
-              </h1>
-              <p className="mt-1.5 max-w-md text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Pilot an interceptor through 8 escalating asteroid and cruiser
-                waves. Chain combos, graze enemy plasma, upgrade in the Hangar,
-                and shatter Dreadnought bosses.
-              </p>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-1 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-2.5 py-1.5 text-xs font-bold text-indigo-200 transition hover:border-indigo-300/60 hover:bg-indigo-500/25"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Starwyrm
+                </Link>
+                <Link
+                  href="/petal-storm"
+                  className="inline-flex items-center gap-1 rounded-xl border border-pink-400/35 bg-pink-500/15 px-2.5 py-1.5 text-xs font-bold text-pink-200 transition hover:border-pink-300/60 hover:bg-pink-500/25"
+                >
+                  <Flower2 className="h-3.5 w-3.5 text-pink-300" />
+                  Petalstorm
+                </Link>
+                <button
+                  type="button"
+                  onClick={onToggleMute}
+                  title={settings.muted ? "Unmute Audio" : "Mute Audio"}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:border-cyan-300/50 hover:text-cyan-300"
+                >
+                  {settings.muted ? (
+                    <VolumeX className="h-4 w-4" />
+                  ) : (
+                    <Volume2 className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-2.5 py-2 text-xs font-bold text-indigo-200 transition hover:border-indigo-300/60 hover:bg-indigo-500/25"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Starwyrm
-              </Link>
-              <Link
-                href="/petal-storm"
-                className="inline-flex items-center gap-1 rounded-xl border border-pink-400/35 bg-pink-500/15 px-2.5 py-2 text-xs font-bold text-pink-200 transition hover:border-pink-300/60 hover:bg-pink-500/25"
-              >
-                <Flower2 className="h-3.5 w-3.5 text-pink-300" />
-                Petalstorm
-              </Link>
-              <button
-                type="button"
-                onClick={onToggleMute}
-                title={settings.muted ? "Unmute Audio" : "Mute Audio"}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:border-cyan-300/50 hover:text-cyan-300"
-              >
-                {settings.muted ? (
-                  <VolumeX className="h-5 w-5" />
-                ) : (
-                  <Volume2 className="h-5 w-5" />
-                )}
-              </button>
-            </div>
+            <h1 className="mt-3 bg-gradient-to-r from-cyan-200 via-white to-emerald-200 bg-clip-text text-4xl sm:text-6xl font-black tracking-tight text-transparent">
+              SPACE MARINE
+            </h1>
+            <p className="mt-1.5 max-w-lg text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Pilot an interceptor through 8 escalating asteroid and cruiser
+              waves. Chain combos, graze enemy plasma, upgrade in the Hangar,
+              and shatter Dreadnought bosses.
+            </p>
           </div>
 
           {/* Ship Skin Selector */}

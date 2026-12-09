@@ -54,50 +54,51 @@ export function PetalstormTitle({
       <div className="my-auto mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 lg:grid-cols-[1.4fr_0.82fr] items-stretch">
         {/* Main Title & Progression Map */}
         <div className="flex flex-col justify-between rounded-3xl border border-teal-300/25 bg-slate-950/85 p-5 sm:p-7 shadow-[0_0_60px_rgba(94,234,212,0.16)] backdrop-blur-xl">
-          <div className="flex items-start justify-between gap-3">
-            <div>
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-pink-300/35 bg-pink-500/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.22em] text-pink-200">
                 <Flower2 className="h-3.5 w-3.5 text-teal-300" />
                 Nebula Garden Bullet-Hell
               </div>
-              <h1 className="mt-2 bg-gradient-to-r from-teal-200 via-white to-pink-200 bg-clip-text text-4xl sm:text-5xl font-black tracking-tight text-transparent">
-                PETALSTORM
-              </h1>
-              <p className="mt-1.5 max-w-lg text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Pilot a pearl-powered skiff through luminous nebula gardens.
-                Bend time to thread dazzling bullet mandalas and shatter
-                colossal petal-winged Guardians.
-              </p>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-1 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1.5 text-xs font-bold text-cyan-200 transition hover:border-cyan-300/60"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  Starwyrm
+                </Link>
+                <Link
+                  href="/space-marine"
+                  className="inline-flex items-center gap-1 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-bold text-emerald-200 transition hover:border-emerald-300/60"
+                >
+                  <Rocket className="h-3.5 w-3.5" />
+                  Space Marine
+                </Link>
+                <button
+                  type="button"
+                  onClick={onToggleMute}
+                  title={settings.muted ? "Unmute Audio" : "Mute Audio"}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:border-teal-300/50 hover:text-teal-200"
+                >
+                  {settings.muted ? (
+                    <VolumeX className="h-4 w-4" />
+                  ) : (
+                    <Volume2 className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              <Link
-                href="/"
-                className="hidden sm:inline-flex items-center gap-1 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-2 text-[11px] font-bold text-cyan-200 transition hover:border-cyan-300/60"
-              >
-                <ArrowLeft className="h-3 w-3" />
-                Starwyrm
-              </Link>
-              <Link
-                href="/space-marine"
-                className="hidden sm:inline-flex items-center gap-1 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-2 text-[11px] font-bold text-emerald-200 transition hover:border-emerald-300/60"
-              >
-                <Rocket className="h-3 w-3" />
-                Space Marine
-              </Link>
-              <button
-                type="button"
-                onClick={onToggleMute}
-                title={settings.muted ? "Unmute Audio" : "Mute Audio"}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:border-teal-300/50 hover:text-teal-200"
-              >
-                {settings.muted ? (
-                  <VolumeX className="h-5 w-5" />
-                ) : (
-                  <Volume2 className="h-5 w-5" />
-                )}
-              </button>
-            </div>
+            <h1 className="mt-3 bg-gradient-to-r from-teal-200 via-white to-pink-200 bg-clip-text text-4xl sm:text-5xl font-black tracking-tight text-transparent">
+              PETALSTORM
+            </h1>
+            <p className="mt-1.5 max-w-lg text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Pilot a pearl-powered skiff through luminous nebula gardens. Bend
+              time to thread dazzling bullet mandalas and shatter colossal
+              petal-winged Guardians.
+            </p>
           </div>
 
           {/* Cosmic Garden Progression Map / Stage Select */}

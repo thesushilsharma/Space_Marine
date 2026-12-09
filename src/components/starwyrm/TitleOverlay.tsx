@@ -44,50 +44,51 @@ export function TitleOverlay({
       <div className="my-auto mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 lg:grid-cols-[1.35fr_0.85fr] items-stretch">
         {/* Main Title Card */}
         <div className="relative flex flex-col justify-between rounded-3xl border border-cyan-300/25 bg-slate-950/82 p-5 sm:p-7 shadow-[0_0_60px_rgba(34,211,238,0.16)] backdrop-blur-xl">
-          <div className="flex items-start justify-between gap-3">
-            <div>
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-fuchsia-400/35 bg-fuchsia-500/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.22em] text-fuchsia-200">
                 <Sparkles className="h-3.5 w-3.5 text-amber-300" />
                 Cosmic Arcade Arena
               </div>
-              <h1 className="mt-2.5 bg-gradient-to-r from-cyan-200 via-white to-amber-200 bg-clip-text text-4xl sm:text-6xl font-black tracking-tight text-transparent drop-shadow-[0_4px_24px_rgba(34,211,238,0.35)]">
-                STARWYRM
-              </h1>
-              <p className="mt-1.5 max-w-md text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Pilot a radiant cosmic worm through a perilous starfield. Devour
-                celestial bodies, sever smaller rivals in two, and steal the{" "}
-                <span className="font-bold text-amber-300">Cosmic Crown</span>.
-              </p>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Link
+                  href="/space-marine"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-bold text-emerald-200 transition hover:border-emerald-300/60 hover:bg-emerald-500/20"
+                >
+                  <Rocket className="h-3.5 w-3.5 text-emerald-300" />
+                  Space Marine
+                </Link>
+                <Link
+                  href="/petal-storm"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-pink-400/35 bg-pink-500/10 px-2.5 py-1.5 text-xs font-bold text-pink-200 transition hover:border-pink-300/60 hover:bg-pink-500/20"
+                >
+                  <Flower2 className="h-3.5 w-3.5 text-pink-300" />
+                  Petalstorm
+                </Link>
+                <button
+                  type="button"
+                  onClick={onToggleMute}
+                  title={settings.muted ? "Unmute Audio" : "Mute Audio"}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:border-cyan-300/50 hover:text-cyan-300"
+                >
+                  {settings.muted ? (
+                    <VolumeX className="h-4 w-4" />
+                  ) : (
+                    <Volume2 className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
             </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              <Link
-                href="/space-marine"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-2 text-xs font-bold text-emerald-200 transition hover:border-emerald-300/60 hover:bg-emerald-500/20"
-              >
-                <Rocket className="h-3.5 w-3.5 text-emerald-300" />
-                Space Marine
-              </Link>
-              <Link
-                href="/petal-storm"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-pink-400/35 bg-pink-500/10 px-2.5 py-2 text-xs font-bold text-pink-200 transition hover:border-pink-300/60 hover:bg-pink-500/20"
-              >
-                <Flower2 className="h-3.5 w-3.5 text-pink-300" />
-                Petalstorm
-              </Link>
-              <button
-                type="button"
-                onClick={onToggleMute}
-                title={settings.muted ? "Unmute Audio" : "Mute Audio"}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:border-cyan-300/50 hover:text-cyan-300"
-              >
-                {settings.muted ? (
-                  <VolumeX className="h-5 w-5" />
-                ) : (
-                  <Volume2 className="h-5 w-5" />
-                )}
-              </button>
-            </div>
+            <h1 className="mt-3 bg-gradient-to-r from-cyan-200 via-white to-amber-200 bg-clip-text text-4xl sm:text-6xl font-black tracking-tight text-transparent drop-shadow-[0_4px_24px_rgba(34,211,238,0.35)]">
+              STARWYRM
+            </h1>
+            <p className="mt-1.5 max-w-lg text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Pilot a radiant cosmic worm through a perilous starfield. Devour
+              celestial bodies, sever smaller rivals in two, and steal the{" "}
+              <span className="font-bold text-amber-300">Cosmic Crown</span>.
+            </p>
           </div>
 
           {/* Skin Selector */}
