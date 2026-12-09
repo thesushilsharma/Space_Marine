@@ -575,7 +575,7 @@ export default function StarwyrmGame() {
   };
 
   return (
-    <div className="relative h-dvh w-screen overflow-hidden select-none bg-[#050714] text-white">
+    <div className="relative h-dvh w-screen overflow-hidden select-none bg-void-wyrm text-foreground">
       {/* PixiJS Fullscreen Arena Canvas Host */}
       <div
         ref={stageHostRef}

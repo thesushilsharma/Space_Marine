@@ -570,7 +570,7 @@ export default function SpaceMarineGame() {
   ]);
 
   return (
-    <div className="relative h-dvh w-screen overflow-hidden select-none bg-[#040612] text-white">
+    <div className="relative h-dvh w-screen overflow-hidden select-none bg-void-marine text-foreground">
       <div
         ref={hostRef}
         role="application"

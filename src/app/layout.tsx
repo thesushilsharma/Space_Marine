@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="h-dvh w-screen overflow-hidden bg-[#050714] text-white font-sans antialiased overscroll-none">
+      <body className="h-dvh w-screen overflow-hidden bg-background text-foreground font-sans antialiased overscroll-none">
         {children}
       </body>
     </html>

@@ -566,7 +566,7 @@ export default function PetalstormGame() {
   ]);
 
   return (
-    <div className="relative h-dvh w-screen overflow-hidden select-none bg-[#05101d] text-white">
+    <div className="relative h-dvh w-screen overflow-hidden select-none bg-void-petal text-foreground">
       <div
         ref={hostRef}
         role="application"

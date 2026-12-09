@@ -7,7 +7,7 @@ const StarwyrmGame = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-dvh w-screen items-center justify-center bg-[#050714] text-cyan-200">
+      <div className="flex h-dvh w-screen items-center justify-center bg-void-wyrm text-cyan-200">
         <div className="text-center">
           <div className="text-3xl font-black tracking-wider text-white">
             STARWYRM
@@ -23,7 +23,7 @@ const StarwyrmGame = dynamic(
 
 export default function Home() {
   return (
-    <main className="h-dvh w-screen overflow-hidden bg-[#050714]">
+    <main className="h-dvh w-screen overflow-hidden bg-void-wyrm">
       <StarwyrmGame />
     </main>
   );

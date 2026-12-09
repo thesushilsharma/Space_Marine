@@ -7,7 +7,7 @@ const PetalstormGame = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-dvh w-screen items-center justify-center bg-[#05101d] text-teal-200">
+      <div className="flex h-dvh w-screen items-center justify-center bg-void-petal text-teal-200">
         <div className="text-center">
           <div className="text-3xl font-black tracking-wider text-white">
             PETALSTORM
@@ -23,7 +23,7 @@ const PetalstormGame = dynamic(
 
 export default function PetalstormPage() {
   return (
-    <main className="h-dvh w-screen overflow-hidden bg-[#05101d]">
+    <main className="h-dvh w-screen overflow-hidden bg-void-petal">
       <PetalstormGame />
     </main>
   );

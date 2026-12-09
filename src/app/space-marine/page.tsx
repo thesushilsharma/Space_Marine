@@ -7,7 +7,7 @@ const SpaceMarineGame = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-dvh w-screen items-center justify-center bg-[#040612] text-cyan-200">
+      <div className="flex h-dvh w-screen items-center justify-center bg-void-marine text-cyan-200">
         <div className="text-center">
           <div className="text-3xl font-black tracking-wider text-white">
             SPACE MARINE
@@ -23,7 +23,7 @@ const SpaceMarineGame = dynamic(
 
 export default function SpaceMarinePage() {
   return (
-    <main className="h-dvh w-screen overflow-hidden bg-[#040612]">
+    <main className="h-dvh w-screen overflow-hidden bg-void-marine">
       <SpaceMarineGame />
     </main>
   );
