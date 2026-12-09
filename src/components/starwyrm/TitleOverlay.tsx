@@ -4,12 +4,14 @@ import {
   Crown,
   HelpCircle,
   Play,
+  Rocket,
   Settings,
   Sparkles,
   Trophy,
   Volume2,
   VolumeX,
 } from "lucide-react";
+import Link from "next/link";
 import { SKINS } from "@/lib/starwyrm/constants";
 import type { GameSettings, HighScoreRecord, SkinId } from "@/types/starwyrm";
 
@@ -57,18 +59,27 @@ export function TitleOverlay({
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={onToggleMute}
-              title={settings.muted ? "Unmute Audio" : "Mute Audio"}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:border-cyan-300/50 hover:text-cyan-300"
-            >
-              {settings.muted ? (
-                <VolumeX className="h-5 w-5" />
-              ) : (
-                <Volume2 className="h-5 w-5" />
-              )}
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href="/space-marine"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-200 transition hover:border-emerald-300/60 hover:bg-emerald-500/20"
+              >
+                <Rocket className="h-3.5 w-3.5 text-emerald-300" />
+                Space Marine
+              </Link>
+              <button
+                type="button"
+                onClick={onToggleMute}
+                title={settings.muted ? "Unmute Audio" : "Mute Audio"}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:border-cyan-300/50 hover:text-cyan-300"
+              >
+                {settings.muted ? (
+                  <VolumeX className="h-5 w-5" />
+                ) : (
+                  <Volume2 className="h-5 w-5" />
+                )}
+              </button>
+            </div>
           </div>
 
           {/* Skin Selector */}
