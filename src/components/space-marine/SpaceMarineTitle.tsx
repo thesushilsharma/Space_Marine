@@ -2,6 +2,7 @@
 
 import {
   ArrowLeft,
+  Flower2,
   HelpCircle,
   Play,
   Rocket,
@@ -60,13 +61,20 @@ export function SpaceMarineTitle({
               </p>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-3 py-2 text-xs font-bold text-indigo-200 transition hover:border-indigo-300/60 hover:bg-indigo-500/25"
+                className="inline-flex items-center gap-1 rounded-xl border border-indigo-400/35 bg-indigo-500/15 px-2.5 py-2 text-xs font-bold text-indigo-200 transition hover:border-indigo-300/60 hover:bg-indigo-500/25"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Starwyrm
+              </Link>
+              <Link
+                href="/petal-storm"
+                className="inline-flex items-center gap-1 rounded-xl border border-pink-400/35 bg-pink-500/15 px-2.5 py-2 text-xs font-bold text-pink-200 transition hover:border-pink-300/60 hover:bg-pink-500/25"
+              >
+                <Flower2 className="h-3.5 w-3.5 text-pink-300" />
+                Petalstorm
               </Link>
               <button
                 type="button"

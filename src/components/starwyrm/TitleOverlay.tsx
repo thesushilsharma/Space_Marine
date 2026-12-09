@@ -2,6 +2,7 @@
 
 import {
   Crown,
+  Flower2,
   HelpCircle,
   Play,
   Rocket,
@@ -59,13 +60,20 @@ export function TitleOverlay({
               </p>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <Link
                 href="/space-marine"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-200 transition hover:border-emerald-300/60 hover:bg-emerald-500/20"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-2 text-xs font-bold text-emerald-200 transition hover:border-emerald-300/60 hover:bg-emerald-500/20"
               >
                 <Rocket className="h-3.5 w-3.5 text-emerald-300" />
                 Space Marine
+              </Link>
+              <Link
+                href="/petal-storm"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-pink-400/35 bg-pink-500/10 px-2.5 py-2 text-xs font-bold text-pink-200 transition hover:border-pink-300/60 hover:bg-pink-500/20"
+              >
+                <Flower2 className="h-3.5 w-3.5 text-pink-300" />
+                Petalstorm
               </Link>
               <button
                 type="button"
