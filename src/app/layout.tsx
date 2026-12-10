@@ -7,11 +7,7 @@ export const metadata: Metadata = {
     "Pilot a radiant cosmic worm through a perilous starfield, devour celestial bodies, sever rivals in two, and claim the Cosmic Crown.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="h-dvh w-screen overflow-hidden bg-background text-foreground font-sans antialiased overscroll-none">
