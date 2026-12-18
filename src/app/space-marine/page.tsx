@@ -13,7 +13,7 @@ const SpaceMarineGame = dynamic(
             SPACE MARINE
           </div>
           <div className="mt-2 animate-pulse text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300/80">
-            Initializing WASM Physics & Starfield...
+            Initializing Starfield &amp; Tactical Systems...
           </div>
         </div>
       </div>

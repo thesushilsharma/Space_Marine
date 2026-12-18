@@ -1,5 +1,5 @@
 # Space Marine
-A polished, wave-based space shooter built with PixiJS & simulated WASM physics.
+A polished, wave-based space shooter built with PixiJS & TypeScript physics.
 
 ---
 
@@ -16,7 +16,7 @@ A polished, wave-based space shooter built with PixiJS & simulated WASM physics.
 
 ## 🛠️ Tech Stack & Architecture
 - **Rendering:** PixiJS 8 (WebGL batched sprites, custom shaders for effects)
-- **Physics:** `PhysicsEngine` module mimicking WASM exports (`step()`, `detectCollisions()`, `wrapEdges()`)
+- **Physics:** Pure-TypeScript `Physics` module (`integrate()`, `hit()`, `wrap()`, `thrust()`, `clampSpeed()`, `dist()`, `angleTo()`)
 - **State Management:** Immutable entity pools, event-driven updates, deterministic fixed-timestep loop (`60Hz`)
 - **Framework & Routing:** Next.js 16 (App Router) for optimised client-side rendering, fast HMR, and seamless deployment
 
@@ -43,7 +43,7 @@ Feel free to fork the repository and submit pull requests with your improvements
 ## 🚀 Future Improvements
 
 ### Gameplay & Content
-- **True WASM Physics** — Replace the JS-simulated `PhysicsEngine` with a compiled C/Rust WASM module (`physics.wat` → `.wasm`) for deterministic, near-native collision resolution and edge-wrapping at scale.
+- **Spatial Grid Acceleration** — Replace brute-force O(n²) collision checks with a spatial hash grid when entity counts scale beyond 500.
 - **Additional Enemy Types** — Introduce new archetypes beyond `scout` and `gunship` (e.g., *Carrier*, *Stealth Drone*, *Siege Walker*) with distinct AI behaviour trees and attack patterns.
 - **Boss Phase System** — Expand `Boss` with multi-phase transitions (teleport, shield-pulse, split form) triggered at HP thresholds, rewarding strategic play.
 - **Expanded Powerup Pool** — Add timed shield regeneration, spread-shot, homing missiles, and time-slow powerups to the existing `PU_TYPES` pool.

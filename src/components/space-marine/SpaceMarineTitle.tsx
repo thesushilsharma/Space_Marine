@@ -49,7 +49,7 @@ export function SpaceMarineTitle({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/35 bg-cyan-500/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.22em] text-cyan-200">
                 <Rocket className="h-3.5 w-3.5 text-amber-300" />
-                WASM Void Shooter
+                Arcade Void Shooter
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5">
