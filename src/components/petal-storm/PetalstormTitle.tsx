@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ArrowLeft,
   Flower2,
   HelpCircle,
   Lock,
@@ -10,10 +9,10 @@ import {
   Settings,
   Sparkles,
   Trophy,
-  Volume2,
-  VolumeX,
 } from "lucide-react";
-import Link from "next/link";
+import { GameModeBar } from "@/components/arcade/GameModeBar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { DIFFICULTIES, GARDENS } from "@/lib/petal-storm/constants";
 import type {
   DifficultyId,
@@ -50,51 +49,44 @@ export function PetalstormTitle({
   const bestScore = highScores[0]?.score ?? 0;
 
   return (
-    <div className="fixed inset-0 z-30 flex justify-center overflow-y-auto bg-slate-950/48 p-3 sm:p-6 backdrop-blur-[2px]">
-      <div className="my-auto mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 lg:grid-cols-[1.4fr_0.82fr] items-stretch">
+    <div className="fixed inset-0 z-30 flex justify-center overflow-y-auto bg-background/45 p-3 sm:p-6 backdrop-blur-[2px]">
+      <div className="apple-materialize my-auto mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 lg:grid-cols-[1.4fr_0.82fr] items-stretch">
         {/* Main Title & Progression Map */}
-        <div className="flex flex-col justify-between rounded-3xl border border-teal-300/25 bg-slate-950/85 p-5 sm:p-7 shadow-[0_0_60px_rgba(94,234,212,0.16)] backdrop-blur-xl">
+        <section className="apple-glass-panel flex flex-col justify-between rounded-3xl border border-teal-300/22 p-5 sm:p-7">
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-pink-300/35 bg-pink-500/15 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.22em] text-pink-200">
-                <Flower2 className="h-3.5 w-3.5 text-teal-300" />
-                Nebula Garden Bullet-Hell
-              </div>
+            <GameModeBar
+              badgeLabel="Nebula Garden Bullet-Hell"
+              badgeIcon={<Flower2 className="text-teal-300" />}
+              badgeClassName="border-pink-300/35 bg-pink-500/15 text-pink-200"
+              siblings={[
+                {
+                  href: "/",
+                  label: "Starwyrm",
+                  icon: null,
+                  toneClass:
+                    "border-cyan-400/30 bg-cyan-500/10 text-cyan-200 hover:border-cyan-300/60",
+                },
+                {
+                  href: "/space-marine",
+                  label: "Space Marine",
+                  icon: (
+                    <Rocket
+                      data-icon="inline-start"
+                      className="text-emerald-300"
+                    />
+                  ),
+                  toneClass:
+                    "border-emerald-400/30 bg-emerald-500/10 text-emerald-200 hover:border-emerald-300/60",
+                },
+              ]}
+              muted={settings.muted}
+              onToggleMute={onToggleMute}
+            />
 
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Link
-                  href="/"
-                  className="inline-flex items-center gap-1 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1.5 text-xs font-bold text-cyan-200 transition hover:border-cyan-300/60"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" />
-                  Starwyrm
-                </Link>
-                <Link
-                  href="/space-marine"
-                  className="inline-flex items-center gap-1 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-bold text-emerald-200 transition hover:border-emerald-300/60"
-                >
-                  <Rocket className="h-3.5 w-3.5" />
-                  Space Marine
-                </Link>
-                <button
-                  type="button"
-                  onClick={onToggleMute}
-                  title={settings.muted ? "Unmute Audio" : "Mute Audio"}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:border-teal-300/50 hover:text-teal-200"
-                >
-                  {settings.muted ? (
-                    <VolumeX className="h-4 w-4" />
-                  ) : (
-                    <Volume2 className="h-4 w-4" />
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <h1 className="mt-3 bg-gradient-to-r from-teal-200 via-white to-pink-200 bg-clip-text text-4xl sm:text-5xl font-black tracking-tight text-transparent">
+            <h1 className="mt-4 bg-gradient-to-r from-teal-200 via-white to-pink-200 bg-clip-text text-[clamp(2.35rem,5.2vw,3.5rem)] leading-[1.02] font-black tracking-[-0.03em] text-transparent">
               PETALSTORM
             </h1>
-            <p className="mt-1.5 max-w-lg text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p className="mt-2 max-w-lg text-xs sm:text-sm text-muted-foreground leading-relaxed">
               Pilot a pearl-powered skiff through luminous nebula gardens. Bend
               time to thread dazzling bullet mandalas and shatter colossal
               petal-winged Guardians.
@@ -103,7 +95,7 @@ export function PetalstormTitle({
 
           {/* Cosmic Garden Progression Map / Stage Select */}
           <div className="mt-4">
-            <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
+            <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
               Cosmic Garden Progression Map
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -116,12 +108,13 @@ export function PetalstormTitle({
                     key={id}
                     type="button"
                     disabled={!unlocked}
+                    aria-pressed={active}
                     onClick={() => onSelectGarden(id)}
-                    className={`relative flex flex-col items-start rounded-2xl border p-3 text-left transition ${
+                    className={`apple-press relative flex flex-col items-start rounded-2xl border p-3 text-left ${
                       !unlocked
                         ? "border-white/8 bg-white/[0.02] opacity-50 cursor-not-allowed"
                         : active
-                          ? `border-teal-300 bg-gradient-to-br ${g.cssBg} shadow-[0_0_22px_rgba(94,234,212,0.2)]`
+                          ? `border-teal-300/80 bg-gradient-to-br ${g.cssBg} shadow-[inset_0_1px_0_oklch(1_0_0_/_0.2),0_0_22px_oklch(0.76_0.145_202_/_0.2)]`
                           : "border-white/12 bg-white/[0.03] hover:border-white/30"
                     }`}
                   >
@@ -133,17 +126,19 @@ export function PetalstormTitle({
                         Garden {id}
                       </span>
                       {!unlocked && (
-                        <Lock className="h-3.5 w-3.5 text-slate-500" />
+                        <Lock className="size-3.5 text-slate-500" />
                       )}
                     </div>
-                    <div className="mt-1 text-sm font-extrabold text-white">
+                    <div className="mt-1 text-sm font-extrabold text-foreground">
                       {g.name}
                     </div>
                     <div className="mt-1 text-[10px] text-slate-300 leading-snug">
                       Guardian:{" "}
-                      <strong className="text-white">{g.guardianName}</strong>
+                      <strong className="text-foreground">
+                        {g.guardianName}
+                      </strong>
                     </div>
-                    <div className="mt-0.5 text-[10px] text-slate-400">
+                    <div className="mt-0.5 text-[10px] text-muted-foreground">
                       {g.hazardLabel}
                     </div>
                   </button>
@@ -154,8 +149,8 @@ export function PetalstormTitle({
 
           {/* Difficulty / Assist Selector */}
           <div className="mt-3.5">
-            <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400">
-              Difficulty & Assist Mode
+            <div className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+              Difficulty &amp; Assist Mode
             </div>
             <div className="grid grid-cols-3 gap-2">
               {(["breeze", "arcade", "tempest"] as DifficultyId[]).map(
@@ -166,15 +161,16 @@ export function PetalstormTitle({
                     <button
                       key={diffId}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => onSelectDifficulty(diffId)}
-                      className={`rounded-xl border px-3 py-2 text-left transition ${
+                      className={`apple-press rounded-xl border px-3 py-2 text-left ${
                         active
-                          ? "border-violet-300 bg-violet-500/20 text-white"
+                          ? "border-violet-300/80 bg-violet-500/20 text-foreground shadow-[inset_0_1px_0_oklch(1_0_0_/_0.18)]"
                           : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25"
                       }`}
                     >
                       <div className="text-xs font-extrabold">{d.label}</div>
-                      <div className="text-[10px] text-slate-400 line-clamp-1">
+                      <div className="text-[10px] text-muted-foreground line-clamp-1">
                         {d.desc}
                       </div>
                     </button>
@@ -186,48 +182,56 @@ export function PetalstormTitle({
 
           {/* Actions */}
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
-            <button
+            <Button
               type="button"
+              size="lg"
               onClick={onLaunch}
-              className="flex flex-1 min-w-[180px] items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-teal-300 via-cyan-300 to-pink-300 px-6 py-3.5 text-base font-black tracking-wider text-slate-950 shadow-[0_0_28px_rgba(94,234,212,0.45)] transition hover:scale-[1.015] hover:brightness-110 active:scale-[0.99]"
+              className="flex-1 min-w-[180px] bg-gradient-to-r from-teal-300 via-cyan-300 to-pink-300 text-slate-950 font-black tracking-wider shadow-[0_0_28px_oklch(0.76_0.145_202_/_0.4)] hover:brightness-110"
             >
-              <Play className="h-5 w-5 fill-slate-950" />
+              <Play data-icon="inline-start" className="fill-slate-950" />
               ENTER GARDEN {selectedGarden}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant="outline"
+              size="lg"
               onClick={onOpenTutorial}
-              className="flex items-center gap-1.5 rounded-2xl border border-white/15 bg-white/5 px-4 py-3.5 text-xs sm:text-sm font-bold text-slate-100 transition hover:border-teal-300/45 hover:bg-white/10"
+              className="px-4 text-xs sm:text-sm"
             >
-              <HelpCircle className="h-4 w-4 text-teal-300" />
+              <HelpCircle data-icon="inline-start" className="text-teal-300" />
               HOW TO PLAY
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant="outline"
+              size="lg"
               onClick={onOpenSettings}
-              className="flex items-center gap-1.5 rounded-2xl border border-white/15 bg-white/5 px-4 py-3.5 text-xs sm:text-sm font-bold text-slate-100 transition hover:border-teal-300/45 hover:bg-white/10"
+              className="px-4 text-xs sm:text-sm"
             >
-              <Settings className="h-4 w-4 text-pink-300" />
+              <Settings data-icon="inline-start" className="text-pink-300" />
               SETTINGS
-            </button>
+            </Button>
           </div>
-        </div>
+        </section>
 
         {/* High Score Panel */}
-        <div className="flex flex-col justify-between rounded-3xl border border-amber-300/20 bg-slate-950/85 p-5 backdrop-blur-xl">
+        <aside className="apple-glass-panel flex flex-col justify-between rounded-3xl border border-amber-300/20 p-5">
           <div>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-sm font-black uppercase tracking-[0.16em] text-amber-200">
-                <Trophy className="h-4 w-4 text-amber-300" />
+                <Trophy className="size-4 text-amber-300" />
                 Garden Records
               </div>
-              <span className="rounded-full border border-teal-300/30 bg-teal-400/10 px-2.5 py-0.5 text-[11px] font-bold text-teal-200">
+              <Badge
+                variant="secondary"
+                className="border-teal-300/30 bg-teal-400/10 text-teal-200 tabular-nums tracking-normal"
+              >
                 {unlockedGarden}/3 Open
-              </span>
+              </Badge>
             </div>
 
             <div className="mt-3 rounded-2xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-400">
+              <span className="text-xs font-semibold text-muted-foreground">
                 Best Score
               </span>
               <span className="font-mono text-xl font-black text-amber-300 tabular-nums">
@@ -235,9 +239,9 @@ export function PetalstormTitle({
               </span>
             </div>
 
-            <div className="mt-3 space-y-1.5 max-h-56 overflow-y-auto pr-1">
+            <div className="mt-3 flex max-h-56 flex-col gap-1.5 overflow-y-auto pr-1">
               {highScores.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-white/10 p-4 text-center text-xs text-slate-400">
+                <div className="rounded-2xl border border-dashed border-white/10 p-4 text-center text-xs text-muted-foreground">
                   No flights recorded yet. Clear Garden 1 to unlock Garden 2!
                 </div>
               ) : (
@@ -248,7 +252,7 @@ export function PetalstormTitle({
                   >
                     <div className="flex items-center gap-2">
                       <span
-                        className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-black ${
+                        className={`flex size-5 items-center justify-center rounded-full text-[10px] font-black tabular-nums ${
                           idx === 0
                             ? "bg-amber-400 text-slate-950"
                             : "bg-slate-800 text-slate-300"
@@ -257,17 +261,17 @@ export function PetalstormTitle({
                         {idx + 1}
                       </span>
                       <div>
-                        <div className="font-mono font-bold text-white tabular-nums">
+                        <div className="font-mono font-bold text-foreground tabular-nums">
                           {rec.score.toLocaleString()}
                         </div>
-                        <div className="text-[10px] text-slate-400">
+                        <div className="text-[10px] text-muted-foreground tabular-nums">
                           Garden {rec.gardenId} • {rec.pearls} pearls • Rank{" "}
                           {rec.rank}
                         </div>
                       </div>
                     </div>
                     <span
-                      className="h-3 w-3 rounded-full"
+                      className="size-3 rounded-full"
                       style={{
                         backgroundColor: GARDENS[rec.gardenId].cssAccent,
                       }}
@@ -280,14 +284,14 @@ export function PetalstormTitle({
 
           <div className="mt-4 rounded-2xl border border-violet-400/25 bg-violet-500/10 p-3 text-[11px] text-violet-100/90 leading-relaxed">
             <div className="flex items-center gap-1.5 font-extrabold text-pink-200">
-              <Sparkles className="h-3.5 w-3.5 text-teal-300" />
-              Slow-Time & Graze Tip
+              <Sparkles className="size-3.5 text-teal-300" />
+              Slow-Time &amp; Graze Tip
             </div>
             Hold <strong>Shift / Right-Click</strong> to bend time and reveal
-            your pinpoint Pearl Hitbox. Grazing bullets refills Slow-Time &
+            your pinpoint Pearl Hitbox. Grazing bullets refills Slow-Time &amp;
             charges your <strong>Storm Burst</strong>!
           </div>
-        </div>
+        </aside>
       </div>
     </div>
   );

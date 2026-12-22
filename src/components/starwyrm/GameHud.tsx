@@ -2,6 +2,7 @@
 
 import { Crown, Pause, Shield, Volume2, VolumeX, Zap } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
 import { formatKeyLabel } from "@/lib/starwyrm/constants";
 import type { GameSettings, HudSnapshot } from "@/types/starwyrm";
 
@@ -170,7 +171,7 @@ export function GameHud({
       <div className="flex items-start justify-between gap-2">
         {/* Top-Left Score & Stats */}
         <div className="flex flex-col gap-1.5">
-          <div className="rounded-2xl border border-cyan-400/25 bg-slate-950/70 px-3.5 py-2 backdrop-blur-md shadow-[0_0_24px_rgba(34,211,238,0.12)]">
+          <div className="apple-glass-hud rounded-2xl border border-cyan-400/25 px-3.5 py-2">
             <div className="flex items-center gap-2.5">
               <div>
                 <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-300/75">
@@ -215,7 +216,7 @@ export function GameHud({
 
         {/* Top-Center Intensity & Event Callouts */}
         <div className="flex flex-col items-center gap-1.5 text-center">
-          <div className="flex items-center gap-2 rounded-full border border-indigo-400/30 bg-slate-950/70 px-3.5 py-1 text-[11px] font-bold tracking-wider text-indigo-200 backdrop-blur-md">
+          <div className="apple-glass-hud flex items-center gap-2 rounded-full border border-indigo-400/30 px-3.5 py-1 text-[11px] font-bold tracking-wider text-indigo-200">
             <span className="text-fuchsia-300">INTENSITY {hud.intensity}</span>
             <span className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-800">
               <span
@@ -259,30 +260,32 @@ export function GameHud({
         {/* Top-Right Leaderboard & Controls */}
         <div className="flex flex-col items-end gap-2">
           <div className="pointer-events-auto flex items-center gap-1.5">
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="icon"
               onClick={onToggleMute}
+              aria-pressed={!settings.muted}
+              aria-label={settings.muted ? "Unmute Audio" : "Mute Audio"}
               title={settings.muted ? "Unmute Audio" : "Mute Audio"}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-slate-950/75 text-slate-200 backdrop-blur-md transition hover:border-cyan-400/50 hover:text-cyan-300"
+              className="apple-glass-hud hover:border-cyan-400/50 hover:text-cyan-300"
             >
-              {settings.muted ? (
-                <VolumeX className="h-4 w-4" />
-              ) : (
-                <Volume2 className="h-4 w-4" />
-              )}
-            </button>
-            <button
+              {settings.muted ? <VolumeX /> : <Volume2 />}
+            </Button>
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               onClick={onPause}
               title={`Pause (${formatKeyLabel(settings.keyBindings.pause)})`}
-              className="flex h-9 items-center gap-1.5 rounded-xl border border-white/15 bg-slate-950/75 px-3 text-xs font-bold text-slate-100 backdrop-blur-md transition hover:border-cyan-400/50 hover:text-cyan-300"
+              className="apple-glass-hud h-9 px-3 text-xs font-bold hover:border-cyan-400/50 hover:text-cyan-300"
             >
-              <Pause className="h-3.5 w-3.5" />
+              <Pause data-icon="inline-start" />
               <span className="hidden sm:inline">PAUSE</span>
-            </button>
+            </Button>
           </div>
 
-          <div className="hidden md:block w-52 rounded-2xl border border-white/12 bg-slate-950/68 px-3 py-2 backdrop-blur-md [@media(max-height:480px)]:hidden">
+          <div className="apple-glass-hud hidden md:block w-52 rounded-2xl border border-white/12 px-3 py-2 [@media(max-height:480px)]:hidden">
             <div className="mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
               <span>Arena Leaders</span>
               <span className="text-cyan-300">

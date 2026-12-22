@@ -1,6 +1,7 @@
 "use client";
 
 import { Home, Play, RotateCcw, Settings } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import type { HudSnapshot } from "@/types/starwyrm";
 
 interface PauseModalProps {
@@ -19,13 +20,15 @@ export function PauseModal({
   onQuitToTitle,
 }: PauseModalProps) {
   return (
-    <div className="fixed inset-0 z-40 flex justify-center overflow-y-auto bg-slate-950/70 p-4 backdrop-blur-md">
-      <div className="my-auto w-full max-w-sm rounded-3xl border border-cyan-300/30 bg-slate-950/92 p-6 shadow-[0_0_50px_rgba(34,211,238,0.2)]">
+    <div className="fixed inset-0 z-40 flex justify-center overflow-y-auto bg-background/70 p-4 backdrop-blur-md">
+      <div className="apple-glass-panel apple-materialize my-auto w-full max-w-sm rounded-3xl border border-cyan-300/30 p-6">
         <div className="text-center">
           <div className="text-[11px] font-bold uppercase tracking-[0.22em] text-cyan-300">
             Run Paused
           </div>
-          <h2 className="mt-1 text-3xl font-black text-white">Hold Orbit</h2>
+          <h2 className="mt-1 text-3xl font-black tracking-[-0.02em] text-foreground">
+            Hold Orbit
+          </h2>
           <div className="mt-2 flex items-center justify-center gap-4 text-xs font-semibold text-slate-300 tabular-nums">
             <span>Score: {hud.score.toLocaleString()}</span>
             <span>Length: {hud.length}</span>
@@ -33,42 +36,49 @@ export function PauseModal({
           </div>
         </div>
 
-        <div className="mt-5 space-y-2.5">
-          <button
+        <div className="mt-5 flex flex-col gap-2.5">
+          <Button
             type="button"
+            size="lg"
             onClick={onResume}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-sky-400 px-5 py-3 text-sm font-black tracking-wider text-slate-950 transition hover:brightness-110"
+            className="w-full rounded-2xl bg-gradient-to-r from-cyan-400 to-sky-400 font-black tracking-wider text-slate-950 hover:brightness-110"
           >
-            <Play className="h-4 w-4 fill-slate-950" />
+            <Play data-icon="inline-start" className="fill-slate-950" />
             RESUME RUN
-          </button>
+          </Button>
 
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="lg"
             onClick={onRestart}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-slate-100 transition hover:border-cyan-300/40 hover:bg-white/10"
+            className="w-full rounded-2xl font-bold"
           >
-            <RotateCcw className="h-4 w-4 text-amber-300" />
+            <RotateCcw data-icon="inline-start" className="text-amber-300" />
             RESTART RUN
-          </button>
+          </Button>
 
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="lg"
             onClick={onOpenSettings}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-slate-100 transition hover:border-cyan-300/40 hover:bg-white/10"
+            className="w-full rounded-2xl font-bold"
           >
-            <Settings className="h-4 w-4 text-fuchsia-300" />
-            SETTINGS & CONTROLS
-          </button>
+            <Settings data-icon="inline-start" className="text-fuchsia-300" />
+            SETTINGS &amp; CONTROLS
+          </Button>
 
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="default"
             onClick={onQuitToTitle}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-transparent px-5 py-2.5 text-xs font-bold text-slate-400 transition hover:border-rose-400/35 hover:text-rose-200"
+            className="w-full rounded-2xl text-xs font-bold hover:text-rose-200"
           >
-            <Home className="h-4 w-4" />
+            <Home data-icon="inline-start" />
             TITLE SCREEN
-          </button>
+          </Button>
         </div>
       </div>
     </div>

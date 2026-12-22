@@ -12,6 +12,8 @@ import {
   Zap,
 } from "lucide-react";
 import { useRef } from "react";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 import { formatPetalKey } from "@/lib/petal-storm/constants";
 import type { PetalHudSnapshot, PetalSettings } from "@/types/petal-storm";
 
@@ -85,7 +87,7 @@ export function PetalstormHud({
       {/* Top Row */}
       <div className="flex items-start justify-between gap-2">
         {/* Top-Left Score, Pearls, Lives */}
-        <div className="rounded-2xl border border-teal-300/25 bg-slate-950/75 px-3.5 py-2 backdrop-blur-md shadow-[0_0_24px_rgba(94,234,212,0.12)]">
+        <div className="apple-glass-hud rounded-2xl border border-teal-300/25 px-3.5 py-2">
           <div className="flex items-center gap-2.5">
             <div>
               <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-teal-200/75">
@@ -122,27 +124,28 @@ export function PetalstormHud({
         {/* Top-Center Guardian / Stage Progress */}
         <div className="flex flex-col items-center gap-1.5 text-center">
           {hud.guardian ? (
-            <div className="w-52 sm:w-72 rounded-2xl border border-rose-300/50 bg-slate-950/82 px-3.5 py-2 backdrop-blur-md">
+            <div className="apple-glass-hud w-52 sm:w-72 rounded-2xl border border-rose-300/50 px-3.5 py-2">
               <div className="flex items-center justify-between text-[10px] font-black tracking-[0.16em] text-rose-200">
                 <span>
                   {hud.guardian.name} • PHASE {hud.guardian.phase}/
                   {hud.guardian.maxPhases}
                 </span>
-                <span className="font-mono">
+                <span className="font-mono tabular-nums">
                   {hud.guardian.hp}/{hud.guardian.maxHp}
                 </span>
               </div>
-              <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-rose-950">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-rose-400 via-fuchsia-400 to-amber-300 transition-all duration-100"
-                  style={{
-                    width: `${Math.max(0, Math.round((hud.guardian.hp / Math.max(1, hud.guardian.maxHp)) * 100))}%`,
-                  }}
-                />
-              </div>
+              <Progress
+                value={Math.max(
+                  0,
+                  Math.round(
+                    (hud.guardian.hp / Math.max(1, hud.guardian.maxHp)) * 100,
+                  ),
+                )}
+                className="mt-1.5 w-full [&_[data-slot=progress-track]]:h-2.5 [&_[data-slot=progress-track]]:bg-rose-950 [&_[data-slot=progress-indicator]]:bg-gradient-to-r [&_[data-slot=progress-indicator]]:from-rose-400 [&_[data-slot=progress-indicator]]:via-fuchsia-400 [&_[data-slot=progress-indicator]]:to-amber-300"
+              />
             </div>
           ) : (
-            <div className="flex items-center gap-2 rounded-full border border-white/15 bg-slate-950/70 px-3.5 py-1 text-[11px] font-bold tracking-wider text-teal-100 backdrop-blur-md">
+            <div className="apple-glass-hud flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1 text-[11px] font-bold tracking-wider text-teal-100">
               <span className="truncate max-w-[140px] sm:max-w-none">
                 {hud.gardenName}
               </span>
@@ -178,39 +181,44 @@ export function PetalstormHud({
         {/* Top-Right Controls & Active Power-Ups */}
         <div className="flex flex-col items-end gap-2">
           <div className="pointer-events-auto flex items-center gap-1.5">
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               onClick={onToggleAutoFire}
+              aria-pressed={settings.autoFire}
               title="Toggle Auto-Fire"
-              className={`hidden sm:flex h-9 items-center gap-1 rounded-xl border px-2.5 text-[11px] font-bold backdrop-blur-md transition ${
+              className={`apple-glass-hud hidden sm:inline-flex h-9 px-2.5 text-[11px] font-bold ${
                 settings.autoFire
                   ? "border-teal-300/50 bg-teal-500/20 text-teal-200"
-                  : "border-white/15 bg-slate-950/75 text-slate-400"
+                  : "text-muted-foreground"
               }`}
             >
               AUTO {settings.autoFire ? "ON" : "OFF"}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant="outline"
+              size="icon"
               onClick={onToggleMute}
+              aria-pressed={!settings.muted}
+              aria-label={settings.muted ? "Unmute Audio" : "Mute Audio"}
               title={settings.muted ? "Unmute Audio" : "Mute Audio"}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-slate-950/75 text-slate-200 backdrop-blur-md transition hover:border-teal-300/50 hover:text-teal-200"
+              className="apple-glass-hud hover:border-teal-300/50 hover:text-teal-200"
             >
-              {settings.muted ? (
-                <VolumeX className="h-4 w-4" />
-              ) : (
-                <Volume2 className="h-4 w-4" />
-              )}
-            </button>
-            <button
+              {settings.muted ? <VolumeX /> : <Volume2 />}
+            </Button>
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               onClick={onPause}
               title={`Pause (${formatPetalKey(settings.keyBindings.pause)})`}
-              className="flex h-9 items-center gap-1.5 rounded-xl border border-white/15 bg-slate-950/75 px-3 text-xs font-bold text-slate-100 backdrop-blur-md transition hover:border-teal-300/50 hover:text-teal-200"
+              className="apple-glass-hud h-9 px-3 text-xs font-bold hover:border-teal-300/50 hover:text-teal-200"
             >
-              <Pause className="h-3.5 w-3.5" />
+              <Pause data-icon="inline-start" />
               <span className="hidden sm:inline">PAUSE</span>
-            </button>
+            </Button>
           </div>
 
           <div className="flex flex-col items-end gap-1">

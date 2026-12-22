@@ -898,7 +898,10 @@ export default function GameCanvas() {
       {hud.showBoss && (
         <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[220px] flex flex-col items-center gap-1 pointer-events-none">
           <div className="text-[#ff4444] text-[9px] tracking-[3px] font-bold">BOSS DETECTED</div>
-          <Progress value={(hud.bossHp / (20 + hud.wave * 10)) * 100} className="h-2 w-full bg-[#1a0000] border border-[#ff444455] [&>div]:bg-gradient-to-r [&>div]:from-[#ff0000] [&>div]:to-[#ff6600]" />
+          <Progress
+            value={(hud.bossHp / (20 + hud.wave * 10)) * 100}
+            className="w-full [&_[data-slot=progress-track]]:h-2 [&_[data-slot=progress-track]]:border [&_[data-slot=progress-track]]:border-[#ff444455] [&_[data-slot=progress-track]]:bg-[#1a0000] [&_[data-slot=progress-indicator]]:bg-gradient-to-r [&_[data-slot=progress-indicator]]:from-[#ff0000] [&_[data-slot=progress-indicator]]:to-[#ff6600]"
+          />
         </div>
       )}
 
